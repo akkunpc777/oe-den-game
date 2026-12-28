@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: oekaki-dengon-game
+    runtime: node
+    plan: free
+    rootDir: oe-den-game
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
