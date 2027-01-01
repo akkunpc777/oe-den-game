@@ -205,7 +205,7 @@ io.on('connection',socket=>{
   if(banned(id,playerName))return socket.emit('notice',{type:'error',message:'この端末またはプレイヤーは利用制限中です。'});
   const code=uniqueCode(requestedCode);if(!code)return socket.emit('notice',{type:'error',message:'その部屋番号は使用中か、形式が正しくありません。'});
   const player={id,name:playerName,avatar:cleanText(avatar,12)||'🐱',color:/^#[0-9a-f]{6}$/i.test(color||'')?color:'#4b8df8',isAdmin:isAdmin(socket),socketId:socket.id};
-  const room={code,ownerId:id,ownerName:playerName,players:new Map([[id,player]]),locked:false,status:'lobby',settings:{drawSeconds:Math.max(20,Math.min(600,Number(settings?.drawSeconds)||90)),promptSource:['both','custom','builtin'].includes(settings?.promptSource)?settings.promptSource:'both'},createdAt:Date.now(),promptSubmissions:new Map(),chains:[],stage:-1,kicked:new Set(),kickedNames:new Map()};
+  const room={code,ownerId:id,ownerName:playerName,players:new Map([[id,player]]),locked:false,status:'lobby',settings:{drawSeconds:Math.max(1,Math.min(600,Number(settings?.drawSeconds)||90)),promptSource:['both','custom','builtin'].includes(settings?.promptSource)?settings.promptSource:'both'},createdAt:Date.now(),promptSubmissions:new Map(),chains:[],stage:-1,kicked:new Set(),kickedNames:new Map()};
   rooms.set(code,room);socket.join(code);socket.data.roomCode=code;socket.emit('room:joined',{room:publicRoom(room),isOwner:true});emitRoom(room);
  });
  socket.on('room:join',({code,name,avatar,color,deviceId}={})=>{
